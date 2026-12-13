@@ -7,8 +7,9 @@
 #     no approvals, the `ok` check required and up to date, no force-push or
 #     deletion. Repository admins bypass on pull requests only: they can merge
 #     a PR whose checks fail, but cannot push to the branch directly.
-#   - ruleset `protect-release-tags`: release tags (`v*.*`) and schema tags
-#     (`schema-*`) cannot be deleted or moved. Creating them stays allowed.
+#   - ruleset `protect-release-tags`: release tags (`v*.*`), schema tags
+#     (`schema-*`) and board revision tags (`g*-r*`) cannot be deleted or
+#     moved. Creating them stays allowed.
 #   - `delete_branch_on_merge` on.
 #
 # Repository rulesets are free on public repositories; org-level rulesets need
@@ -32,7 +33,47 @@ DRY_RUN=false
 REPOS=(
   bread-infra
   feastorg.github.io
+  Loaf_x004
+  Slice_ACAR_L2L
+  Slice_ACAR_S2L
+  Slice_AOEM
+  Slice_AQDO
+  Slice_AQEC
+  Slice_AQOR
+  Slice_AQPH
+  Slice_BUCK
   Slice_DCMT
+  Slice_FPSG
+  Slice_GDHB
+  Slice_HEAT
+  Slice_IAQM
+  Slice_IOAC
+  Slice_IOCT
+  Slice_LEPD
+  Slice_LOAD
+  Slice_LVAI
+  Slice_PRTO_CONN_S2L
+  Slice_PRTO_SMT_S2L
+  Slice_PRTO_THT_S2L
+  Slice_PRTO_THTA_S2L
+  Slice_RLAY
+  Slice_RLHT
+  Slice_RTDM
+  Slice_SERV
+  Slice_SOLR
+  Slice_STEP
+  Slice_STPC
+  Slice_TEMP_NANO_S2L
+  Slice_TEMP_NUCL_L4L
+  Slice_TEMP_NUCL_S4L
+  Slice_TEMP_PICO_L4L
+  Slice_TEMP_PICO_S2L
+  Slice_THMX
+  Slice_THRM_31855
+  Slice_THRM_31856
+  Slice_USBP
+  Slice_VCAC
+  Slice_VCDC
 )
 
 # actor_id 5 is the built-in Repository admin role.
@@ -69,15 +110,19 @@ read -r -d '' MAIN_RULESET <<'JSON' || true
 }
 JSON
 
-# Immutable tags always carry a dot or the schema- prefix, so moving aliases
-# such as `v1` stay free. Nothing matched is meant to move: no bypass.
+# Immutable tags always carry a dot, the schema- prefix or a board revision
+# (`g3-r1`), so moving aliases such as `v1` stay free. Nothing matched is
+# meant to move: no bypass.
 read -r -d '' TAG_RULESET <<'JSON' || true
 {
   "name": "protect-release-tags",
   "target": "tag",
   "enforcement": "active",
   "conditions": {
-    "ref_name": { "include": ["refs/tags/v*.*", "refs/tags/schema-*"], "exclude": [] }
+    "ref_name": {
+      "include": ["refs/tags/v*.*", "refs/tags/schema-*", "refs/tags/g*-r*"],
+      "exclude": []
+    }
   },
   "bypass_actors": [],
   "rules": [{ "type": "deletion" }, { "type": "non_fast_forward" }]
