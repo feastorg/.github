@@ -32,7 +32,10 @@ DRY_RUN=false
 # request, with no path filter. Without it no PR in that repository can merge.
 REPOS=(
   bread-infra
+  dcmotorservo
   feastorg.github.io
+  l298n
+  lmd18200
   Loaf_x004
   Slice_ACAR_L2L
   Slice_ACAR_S2L
