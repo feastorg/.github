@@ -32,6 +32,7 @@ DRY_RUN=false
 REPOS=(
   bread-infra
   feastorg.github.io
+  Slice_DCMT
 )
 
 # actor_id 5 is the built-in Repository admin role.
