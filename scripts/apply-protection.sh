@@ -38,6 +38,8 @@ REPOS=(
   l298n
   lmd18200
   Loaf_x004
+  nano-328p
+  nano-io-shield
   Slice_ACAR_L2L
   Slice_ACAR_S2L
   Slice_AOEM
