@@ -8,8 +8,9 @@
 #     deletion. Repository admins bypass on pull requests only: they can merge
 #     a PR whose checks fail, but cannot push to the branch directly.
 #   - ruleset `protect-release-tags`: release tags (`v*.*`), schema tags
-#     (`schema-*`) and board revision tags (`g*-r*`) cannot be deleted or
-#     moved. Creating them stays allowed.
+#     (`schema-*`) and board revision tags (`g*-r*` for a Slice or a Loaf,
+#     `r<n>` for a Grain) cannot be deleted or moved. Creating them stays
+#     allowed.
 #   - `delete_branch_on_merge` on.
 #
 # Repository rulesets are free on public repositories; org-level rulesets need
@@ -114,8 +115,10 @@ read -r -d '' MAIN_RULESET <<'JSON' || true
 JSON
 
 # Immutable tags always carry a dot, the schema- prefix or a board revision
-# (`g3-r1`), so moving aliases such as `v1` stay free. Nothing matched is
-# meant to move: no bypass.
+# (`g3-r1`, or `r1` on a Grain, which has no generation), so moving aliases
+# such as `v1` stay free. Nothing matched is meant to move: no bypass. The
+# Grain pattern spells its digits out: GitHub documents character sets in
+# ruleset patterns, not ranges such as [0-9].
 read -r -d '' TAG_RULESET <<'JSON' || true
 {
   "name": "protect-release-tags",
@@ -123,7 +126,7 @@ read -r -d '' TAG_RULESET <<'JSON' || true
   "enforcement": "active",
   "conditions": {
     "ref_name": {
-      "include": ["refs/tags/v*.*", "refs/tags/schema-*", "refs/tags/g*-r*"],
+      "include": ["refs/tags/v*.*", "refs/tags/schema-*", "refs/tags/g*-r*", "refs/tags/r[0123456789]*"],
       "exclude": []
     }
   },
